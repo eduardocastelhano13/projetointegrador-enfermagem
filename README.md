@@ -37,6 +37,14 @@ Uma plataforma com ambientes específicos para alunos e professores, permitindo 
 | Professor | Painel e gerenciamento de casos clínicos (em desenvolvimento) |
 | Medicamentos | Busca local em português e consultas opcionais a bases externas |
 
+## Recuperação de senha
+
+1. Publique ou sirva o projeto por HTTP(S). Em **Authentication → URL Configuration → Redirect URLs**, adicione a URL completa de `pages/recuperar-senha.html` no seu site. Para um teste local na porta 5500, adicione `http://localhost:5500/pages/recuperar-senha.html`.
+2. Em **Authentication → Email Templates → Reset password**, use o link padrão `{{ .ConfirmationURL }}`. Para enviar a usuários fora da equipe do projeto, configure SMTP personalizado no Supabase.
+3. No login, selecione **Esqueceu sua senha?**, solicite o link com o e-mail cadastrado e abra a mensagem para definir a nova senha. Teste entrando com a nova senha.
+
+Contas antigas com endereços internos de RA precisam de recuperação assistida pela escola. Contas que entram pelo Google podem recuperar o acesso pelo próprio Google.
+
 ## Notificações
 
 O projeto inclui uma central de notificações para atividades, provas, casos clínicos e lembretes. A configuração e as limitações estão descritas em [README_NOTIFICACOES.md](README_NOTIFICACOES.md).
