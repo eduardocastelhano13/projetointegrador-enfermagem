@@ -37,6 +37,23 @@ Uma plataforma com ambientes específicos para alunos e professores, permitindo 
 | Professor | Painel e gerenciamento de casos clínicos (em desenvolvimento) |
 | Medicamentos | Busca local em português e consultas opcionais a bases externas |
 
+## Notificações
+
+O projeto inclui uma central de notificações para atividades, provas, casos clínicos e lembretes. A configuração e as limitações estão descritas em [README_NOTIFICACOES.md](README_NOTIFICACOES.md).
+
+## Arquitetura
+
+```mermaid
+flowchart LR
+    A[Aluno e professor] --> B[Interface web]
+    B --> C[Supabase Auth]
+    B --> D[(PostgreSQL)]
+    B --> E[Supabase Storage]
+    B --> F[Edge Function]
+    F --> G[APIs de medicamentos]
+    F --> D
+```
+
 ## 🛠️ Arquitetura e tecnologias
 
 | Camada | Tecnologia |
@@ -62,9 +79,10 @@ Uma plataforma com ambientes específicos para alunos e professores, permitindo 
 
 ## ⚙️ Como executar
 
-1. Execute `conecta_supabase.sql` no SQL Editor do Supabase.
-2. Configure `js/config.js` com a URL e a chave publicável do seu próprio projeto.
-3. Abra `index.html` com Live Server.
+1. Prepare um projeto Supabase com o esquema base do CONECTA. O script inicial completo não está presente neste repositório; os scripts complementares estão em `database/`.
+2. Configure `js/config.js` com a URL e a chave publicável do seu próprio projeto. Nunca use a chave `service_role` no navegador; revise as políticas RLS antes de disponibilizar o sistema.
+3. Aplique os scripts complementares de acordo com as dependências do esquema, incluindo `database/professor.sql` e `database/notificacoes.sql`.
+4. Abra `index.html` com Live Server. Use um ambiente de testes e dados fictícios.
 
 ### Integração de medicamentos (opcional)
 
