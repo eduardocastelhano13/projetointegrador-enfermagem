@@ -81,7 +81,9 @@ O CONECTA é um projeto educacional. Não substitui prontuários clínicos ofici
 
 ## 🤝 Projeto integrador
 
-Desenvolvido no contexto da parceria entre os cursos de Programador Web e Enfermagem do Senac.
+**Desenvolvido por Eduardo Castelhano.**
+
+Projeto integrador realizado no contexto da parceria entre os cursos de Programador Web e Enfermagem do Senac.
 
 ---
 
