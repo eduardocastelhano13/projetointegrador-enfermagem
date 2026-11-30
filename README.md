@@ -1,46 +1,50 @@
-# CONECTA – Prontuário Digital de Enfermagem
+# CONECTA | Prontuário Digital de Enfermagem
 
-Front-end em HTML/CSS/JS puro + Supabase (Auth, Postgres e Storage).
+Projeto integrador educacional voltado à organização de casos clínicos simulados e atividades de aprendizagem em enfermagem.
+
+## Funcionalidades
+
+- Cadastro e autenticação de alunos e professores.
+- Painel do aluno e painel do professor (em desenvolvimento).
+- Registro de atividades e medicamentos em casos educacionais.
+- Busca de medicamentos em lista local e consulta opcional a bases externas.
+- Controle de acesso por papel de usuário.
+
+## Tecnologias
+
+HTML, CSS, JavaScript, Supabase (Auth, PostgreSQL e Storage), Edge Functions e integração com bases de medicamentos.
 
 ## Estrutura
-```
-conecta/
-├── index.html            Login
-├── pages/
-│   ├── cadastro.html     Criar conta (Aluno ou Professor)
-│   ├── aluno.html        Dashboard do aluno (somente leitura)
-│   └── professor.html    Painel do professor (em construção)
-├── css/
-│   ├── base.css          Cores, fontes e botões
-│   ├── login.css         Só da tela de login
-│   └── painel.css        Só dos painéis
-├── js/
-│   ├── config.js         URL e chave do Supabase (edite este)
-│   ├── auth.js           Conexão + login/logout + proteção por papel
-│   ├── login.js          Tela de login
-│   ├── cadastro.js       Criar conta
-│   ├── aluno.js          Dashboard do aluno
-│   ├── medicamentos.js   Lista de medicamentos (PT), busca e bula resumida (openFDA)
-│   └── professor.js      Painel do professor
-└── assets/logo.png
-```
 
-## Como rodar
-1. Rode o `conecta_supabase.sql` no SQL Editor do Supabase.
-2. Preencha `js/config.js` com a URL e a chave publicável do projeto.
-3. Abra a pasta no VS Code e use a extensão **Live Server** no `index.html`.
+- index.html: login.
+- pages/: cadastro e painéis.
+- css/: estilos.
+- js/: configuração, autenticação, painéis e medicamentos.
+- database/: scripts SQL.
+- supabase/functions/: funções de servidor.
+- assets/: identidade visual.
 
-## Medicamentos
-- **Professor:** em *Novo/Editar caso clínico*, bloco "Medicamentos sugeridos". **Aluno:** em *Registrar o que fiz*, bloco "Medicamentos administrados" (dose, via, horário, observação); os sugeridos aparecem como atalhos.
-- A busca usa a lista local em português (`js/medicamentos.js`), instantânea. Se o remédio não estiver nela, o aluno clica em **"Buscar na base da Anvisa"** (API medicamentos.api.br) ou adiciona o nome digitado.
-- "Ver bula resumida (FDA)" usa a openFDA (bula dos EUA, em inglês). Itens vindos da Anvisa ganham o link "Bula oficial (Anvisa)".
+## Como executar
 
-### Configuração (uma vez)
-1. Rode `database/medicamentos.sql` no SQL Editor do Supabase (pode rodar de novo, não duplica nada).
-2. Crie uma chave grátis em https://medicamentos.api.br/api (confirme o e-mail; a chave aparece uma única vez).
-3. Publique a função `supabase/functions/buscar-medicamentos/index.ts`:
-   - Painel: **Edge Functions → Deploy a new function**, nome `buscar-medicamentos`, cole o código de `index.ts`; ou pela CLI: `supabase functions deploy buscar-medicamentos`.
-   - Em **Edge Functions → Secrets**, crie `MEDICAMENTOS_API_KEY` com a chave do passo 2 (ou `supabase secrets set MEDICAMENTOS_API_KEY=...`).
-4. A chave NUNCA vai em `js/config.js`: ela fica só no servidor.
+1. Execute conecta_supabase.sql no SQL Editor do Supabase.
+2. Configure js/config.js com a URL e a chave publicável do seu próprio projeto.
+3. Abra index.html com Live Server.
 
-Limites do plano grátis: 100 consultas/dia e 1.000/mês para todo o app (a bula completa em JSON é do plano Pro). Por isso a busca online só roda ao clicar, e a função guarda cada resposta em cache por 30 dias na tabela `medicamentos_cache`: se outro aluno buscar a mesma palavra, não gasta cota.
+## Integração de medicamentos
+
+A busca local em português é instantânea. A consulta externa utiliza a API medicamentos.api.br; a consulta de bula resumida usa openFDA, em inglês. Para habilitar a integração:
+
+1. Execute database/medicamentos.sql.
+2. Obtenha uma chave no provedor da API.
+3. Publique a Edge Function buscar-medicamentos (supabase/functions/buscar-medicamentos/index.ts).
+4. Configure MEDICAMENTOS_API_KEY nos Secrets das Edge Functions, nunca no frontend.
+
+As respostas externas são armazenadas em cache por 30 dias na tabela medicamentos_cache para economizar a cota da API. Consulte o provedor para os limites atuais.
+
+## Privacidade e finalidade
+
+Projeto educacional, não destinado a substituir prontuários clínicos oficiais ou orientação médica. Utilize apenas dados fictícios em demonstrações e não publique chaves privadas, credenciais ou dados pessoais de pacientes.
+
+## Projeto integrador
+
+Desenvolvido no contexto dos cursos de tecnologia e enfermagem do Senac.
